@@ -30,9 +30,9 @@
           <td @click="openDrawerView(item.id)" :class="{ 'text-red-500': !item.customer.status }">{{ item.customer.email }}</td>
           <td @click="openDrawerView(item.id)">{{ item.pattern.name }}</td>
           <td @click="openDrawerView(item.id)">
-            <Badge :name="termFormat[item.pattern.term].name" :color="termFormat[item.pattern.term].color" />
+            <Badge :name="termObj[item.pattern.term - 1].name" :color="termObj[item.pattern.term - 1].color" />
           </td>
-          <td @click="openDrawerView(item.id)">{{ priceFormat(item.pattern.price) }} {{ currency[item.pattern.currency-1] }}</td>
+          <td @click="openDrawerView(item.id)">{{ priceFormat(item.pattern.price) }} {{ currencyObj[item.pattern.currency - 1].name }}</td>
           <td @click="openDrawerView(item.id)">{{ formatDate(item.created) }}</td>
           <td>
             <div class="flex">
@@ -63,14 +63,10 @@ import { onMounted, ref, provide } from "vue";
 import { useRoute } from "vue-router";
 import { View, Edit, Add } from "./components";
 import { SvgIcon, Badge, Pagination, Drawer } from "@/components";
-import { termFormat, priceFormat, currency, formatDate } from "@/utils";
+import { termObj, currencyObj, priceFormat, formatDate } from "@/utils";
 import { apiGet } from "@/utils/api";
 
-const isDrawer = ref<{
-  data: Object;
-  open: boolean;
-  action: string;
-}>({
+const isDrawer = ref({
   data: {},
   open: false,
   action: null,
